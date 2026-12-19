@@ -100,12 +100,11 @@ void main(){
     printf("Admin(1) or Menu(0):\n");
     scanf("%d",&i);
     if(i==1){
+        do{
         printf("What actions do you want to perform? (Back to menu(0)/Add item(1)/Remove item(2)):\n");
         scanf("%d",&j);
         if(j==1){
-            do{
-                printf("Do u want to add a item?(0/1)\n");
-                scanf("%d",&n);
+            while(n==1){
                 if(n==1){
                 printf("Enter food name:");
                 int c;
@@ -115,24 +114,28 @@ void main(){
                 printf("Enter prize:");
                 scanf("%f",&p);
                 add(food,p);
-            }
-            }while(n==1);
+                }
+                printf("Do u want to add another item?(0/1)\n");
+                scanf("%d",&n);
+        }
         }else if(j==2){
-            do{
-                printf("Do u want to delete a item?(0/1)\n");
-                scanf("%d",&a);
+            while(a==1){
+                
                 if(a==1){
                     char removeitem[100];
                     show();
                     printf("What item do u want to remove?\n");
                     scanf(" %99[^\n]", &removeitem);
                     printf("\n");
-                    printf("Item to remove: %s",removeitem);
+                    printf("Item to remove: %s\n",removeitem);
                     del(removeitem);
                 }
-            }while(a==1);
+                printf("Do u want to delete another item?(0/1)\n");
+                scanf("%d",&a);
+            }
         }
         show(); 
+    }while(j!=0);
     }else{
         show();
     }
