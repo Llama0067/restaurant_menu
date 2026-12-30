@@ -2,17 +2,15 @@
 #include<stdlib.h>
 #include<string.h>
 #include "admin.h"
+#include "billing.h"
 //FILE *item = NULL;
 //FILE *feed = NULL;
 //FILE *temp = NULL;
-void feed(){
-
-}
 
 void main(){
     char food[100];
     float p;
-    int n=1,i,j,a=1;
+    int n=1,i,j,a=1,tem=0;
     printf("Admin(1) or Menu(0):\n");
     scanf("%d",&i);
     if(i==1){
@@ -50,10 +48,30 @@ void main(){
                 scanf("%d",&a);
             }
         }
-        show(); 
+        do{
+            show(); 
+            printf("What do u want to order (starts from 1):");
+            int y;
+            scanf("%d",&y);
+            order(y);
+            cpy_rec();
+            printf("Do u want to order again?(0/1)");
+            scanf("%d",&tem);
+        }while(tem!=0);
+        reset_rec();
     }while(j!=0);
     }else{
-        show();
+        do{
+            show(); 
+            printf("What do u want to order (starts from 1):");
+            int y;
+            scanf("%d",&y);
+            order(y);
+            cpy_rec();
+            printf("Do u want to order again?(0/1)");
+            scanf("%d",&tem);
+        }while(tem!=0);
+        reset_rec();
     }
     system("pause");
 
