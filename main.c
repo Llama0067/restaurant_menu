@@ -3,14 +3,47 @@
 #include<string.h>
 #include "admin.h"
 #include "billing.h"
+#include "feedback.h"
 //FILE *item = NULL;
 //FILE *feed = NULL;
 //FILE *temp = NULL;
 
+void bill(){
+    int tem=0;
+    do{
+            show(); 
+            printf("What do u want to order (starts from 1):");
+            int y;
+            scanf("%d",&y);
+            order(y);
+            cpy_rec();
+            printf("Do u want to order again?(0/1)");
+            scanf("%d",&tem);
+        }while(tem!=0);
+        reset_rec();
+}
+void feed(){
+    int i=1;
+    while(i!=0){
+        printf("Do want to give any feedback?(0/1)\n");
+        scanf("%d",&i);
+        if(i==0){
+            break;
+        }
+        char line[1024];
+        printf("Enter your feedback: ");
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+        fgets(line,sizeof(line),stdin);
+        printf("\n");
+        text(line);
+        i=0;
+    }
+}
 void main(){
     char food[100];
     float p;
-    int n=1,i,j,a=1,tem=0;
+    int n=1,i,j,a=1;
     printf("Admin(1) or Menu(0):\n");
     scanf("%d",&i);
     if(i==1){
@@ -48,30 +81,12 @@ void main(){
                 scanf("%d",&a);
             }
         }
-        do{
-            show(); 
-            printf("What do u want to order (starts from 1):");
-            int y;
-            scanf("%d",&y);
-            order(y);
-            cpy_rec();
-            printf("Do u want to order again?(0/1)");
-            scanf("%d",&tem);
-        }while(tem!=0);
-        reset_rec();
+        bill();
+        feed();
     }while(j!=0);
     }else{
-        do{
-            show(); 
-            printf("What do u want to order (starts from 1):");
-            int y;
-            scanf("%d",&y);
-            order(y);
-            cpy_rec();
-            printf("Do u want to order again?(0/1)");
-            scanf("%d",&tem);
-        }while(tem!=0);
-        reset_rec();
+        bill();
+        feed();
     }
     system("pause");
 
